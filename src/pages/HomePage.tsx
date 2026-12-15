@@ -95,7 +95,7 @@ export default function HomePage() {
             },
             {
               name: "Cottage Cheese",
-              price: "$5.00",
+              price: "700 per kg",
               imageSrc: "https://img.b2bpic.net/free-photo/dairy-products-arrangement-top-view_23-2148601729.jpg",
               imageAlt: "assortment of dairy products"
             },
@@ -107,7 +107,7 @@ export default function HomePage() {
             },
             {
               name: "Desi Eggs",
-              price: "35.00",
+              price: "35.00 each",
               imageSrc: "https://img.b2bpic.net/free-photo/metal-basket-raw-chicken-eggs-marble-surface_114579-43877.jpg",
               imageAlt: "Metal basket of raw chicken eggs on marble surface."
             },
