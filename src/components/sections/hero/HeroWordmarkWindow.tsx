@@ -37,8 +37,8 @@ const HeroWordmarkWindow = ({
   title = "Sohail General Store",
   description = "Your trusted neighborhood Kiryana & Superstore in Abbas Colony Main Bazar Jagna, Gujranwala.",
   primaryButton,
-  imageSrc = "photo://pakistani grocery store counter with spices and rice",
-  imageAlt = "Sohail General Store front in Abbas Colony Main Bazar Jagna Gujranwala",
+  imageSrc = "https://img.b2bpic.net/free-photo/husband-wife-zero-waste-supermarket-checkout-counter-with-shopping-basket-full-organic-food-customers-waiting-their-pantry-staples-be-weighted-with-electronic-scale-local-shop_482257-69682.jpg",
+  imageAlt = "Husband and wife at zero waste supermarket checkout counter with shopping basket full of organic food. Customers waiting",
   leftLabel = "/ Jagna Gujranwala",
   rightLabel = "/ Explore Items",
   marquee = ["4-6 Rice Varieties", "Clean Daalls & Pulses", "Sufi & Dalda Oils & Ghee", "National & Shan Spices", "Lays & Biscuits"],
@@ -111,7 +111,7 @@ const HeroWordmarkWindow = ({
 
         {rightLabel && (
           <PeelSticker
-            imageSrc="photo://pakistani basmati rice grains in burlap sack"
+            imageSrc="https://img.b2bpic.net/free-photo/white-rice-inside-wooden-cup-high-quality-photo_114579-77822.jpg"
             imageAlt={rightLabel}
             rotate={-8}
             delay={introDelay + 0.8}
