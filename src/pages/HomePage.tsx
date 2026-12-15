@@ -108,8 +108,8 @@ export default function HomePage() {
             {
               name: "Pure Ghee",
               price: "$12.00",
-              imageSrc: "https://img.b2bpic.net/free-photo/shot-delicious-cheese-platter-with-milk-eggs-isolated-light-blue-background_181624-46656.jpg",
-              imageAlt: "cheese platter with milk and eggs"
+              imageSrc: "photo://fresh farm eggs in a basket",
+              imageAlt: "fresh farm eggs"
             },
             {
               name: "Fresh Butter",
