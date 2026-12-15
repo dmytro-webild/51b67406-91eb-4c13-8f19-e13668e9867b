@@ -46,8 +46,8 @@ const ContactReserveForm = ({
   sendingText = "Submitting...",
   errorText = "Could not send. Please call directly.",
   details = [],
-  imageSrc = "photo://pakistani grocery store counter with spices and rice",
-  imageAlt = "Sohail General Store front in Abbas Colony Jagna Gujranwala",
+  imageSrc = "https://img.b2bpic.net/free-photo/spice-market-scene-people-shopping-stall-with-colorful-spices-mosaic-lamps_23-2152002838.jpg",
+  imageAlt = "Spice market scene: people shopping at a stall with colorful spices and mosaic lamps",
   stickerText = "Free Delivery",
   labels,
   edges = "both",
@@ -196,7 +196,7 @@ const ContactReserveForm = ({
                 </NudgeOnLeave>
                 {stickerText && (
                   <PeelSticker
-                    imageSrc="photo://pakistani basmati rice grains in burlap sack"
+                    imageSrc="https://img.b2bpic.net/free-photo/wooden-bowl-full-with-raw-rice-black_114579-59766.jpg"
                     imageAlt={stickerText}
                     rotate={-12}
                     className="absolute -bottom-[clamp(1rem,2vw,2rem)] -left-[clamp(1rem,2vw,2rem)] z-10 aspect-square w-[clamp(6rem,12vw,10rem)]"
