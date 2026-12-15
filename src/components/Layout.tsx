@@ -48,7 +48,7 @@ export default function Layout() {
           emailLabel="Email*"
           emailPlaceholder="you@email.com"
           submitText="Subscribe"
-          imageSrc="https://img.b2bpic.net/free-photo/bottles-milk-arrangement-still-life_23-2150642901.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/bottles-milk-arrangement-still-life_23-2150642901.jpg?_wi=2"
           imageAlt="Fresh milk bottles delivered daily from Goraya Dairy Farm"
           caption="/Pure farm fresh dairy delivered to your doorstep"
           columns={[

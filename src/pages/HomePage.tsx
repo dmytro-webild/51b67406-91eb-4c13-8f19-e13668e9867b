@@ -26,7 +26,7 @@ export default function HomePage() {
         <HeroWordmarkWindow
           title="Goraya Dairy"
           description="Pure organic milk and dairy delivered fresh from our farm to your home daily."
-          imageSrc="https://img.b2bpic.net/free-photo/bottles-milk-arrangement-still-life_23-2150642901.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/bottles-milk-arrangement-still-life_23-2150642901.jpg?_wi=1"
           imageAlt="milk bottles in wooden crate"
           leftLabel="/Since 1998"
           rightLabel="/Scroll down"
