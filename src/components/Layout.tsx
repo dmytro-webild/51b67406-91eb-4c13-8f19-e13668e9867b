@@ -35,8 +35,8 @@ export default function Layout() {
             }
           ]}
           primaryButton={{
-            text: "Call Store: ",
-            href: ""
+            text: "Call Store: 03456541412",
+            href: "tel:03456541412"
           }}
           introDelay={3}
         />
@@ -71,12 +71,12 @@ export default function Layout() {
               title: "Contact",
               items: [
                 {
-                  label: "",
-                  href: ""
+                  label: "Phone: 03456541412",
+                  href: "tel:03456541412"
                 },
                 {
-                  label: "",
-                  href: "https://wa.me/923006451234"
+                  label: "WhatsApp: 03456541412",
+                  href: "https://wa.me/923456541412"
                 }
               ]
             },
@@ -125,7 +125,7 @@ export default function Layout() {
           credit="Abbas Colony Main Bazar Jagna, Gujranwala."
           successText="Thank you! We will update you with current grocery prices."
           sendingText="Submitting..."
-          errorText="Could not register. Please call  directly."
+          errorText="Could not register. Please call 03456541412 directly."
           ariaLabel="Footer navigation and contact details"
         />
       </footer>

@@ -131,7 +131,7 @@ const FooterWordmarkMarquee = ({
   credit = "Abbas Colony Main Bazar Jagna, Gujranwala.",
   successText = "Thank you! We will update you with current grocery prices.",
   sendingText = "Submitting...",
-  errorText = "Could not register. Please call directly.",
+  errorText = "Could not register. Please call 03456541412 directly.",
   ariaLabel,
   className,
 }: FooterWordmarkMarqueeProps) => {

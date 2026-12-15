@@ -39,8 +39,8 @@ export default function HomePage() {
             "Everyday Cosmetics"
           ]}
           primaryButton={{
-            text: "Order Now: ",
-            href: ""
+            text: "Order Now: 03456541412",
+            href: "tel:03456541412"
           }}
           introDelay={3}
           handoff
@@ -251,7 +251,7 @@ export default function HomePage() {
             },
             {
               title: "Do you offer home delivery in Abbas Colony and Jagna?",
-              description: "Yes! Simply call us at  or send your grocery list on WhatsApp to get fast delivery at your doorstep."
+              description: "Yes! Simply call us at 03456541412 or send your grocery list on WhatsApp to get fast delivery at your doorstep."
             }
           ]}
         />
@@ -265,7 +265,7 @@ export default function HomePage() {
           submitText="Submit Grocery Order"
           successText="Thank you! We received your order and will call to confirm."
           sendingText="Submitting..."
-          errorText="Could not send. Please call  directly."
+          errorText="Could not send. Please call 03456541412 directly."
           details={[
             "Address: Abbas Colony Main Bazar Jagna, Gujranwala",
             "Call / WhatsApp: 03456541412",
