@@ -106,7 +106,7 @@ export default function HomePage() {
               imageAlt: "cereal and milk for breakfast"
             },
             {
-              name: "Pure Ghee",
+              name: "Desi Eggs",
               price: "35.00",
               imageSrc: "https://img.b2bpic.net/free-photo/metal-basket-raw-chicken-eggs-marble-surface_114579-43877.jpg",
               imageAlt: "Metal basket of raw chicken eggs on marble surface."
