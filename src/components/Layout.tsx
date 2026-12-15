@@ -56,7 +56,7 @@ export default function Layout() {
               title: "Contact",
               items: [
                 {
-                  label: "+91 98765 43210",
+                  label: "03474215130",
                   href: "tel:+919876543210"
                 },
                 {

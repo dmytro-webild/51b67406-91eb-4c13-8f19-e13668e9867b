@@ -254,8 +254,8 @@ export default function HomePage() {
           sendingText="Sending..."
           errorText="Could not send, please try again."
           details={[
-            "Call: +91 98765 43210",
-            "Daily Delivery: 5 AM - 9 AM"
+            "Call: 03474215130",
+            "Daily Delivery: 5 AM - 11 AM"
           ]}
           imageAlt="Fresh glass milk bottles in wooden crate"
           stickerText="100% Pure Milk"
