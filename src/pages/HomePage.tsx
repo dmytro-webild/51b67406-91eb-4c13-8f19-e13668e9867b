@@ -108,8 +108,8 @@ export default function HomePage() {
             {
               name: "Pure Ghee",
               price: "$12.00",
-              imageSrc: "photo://fresh farm eggs in a basket",
-              imageAlt: "fresh farm eggs"
+              imageSrc: "https://img.b2bpic.net/free-photo/metal-basket-raw-chicken-eggs-marble-surface_114579-43877.jpg",
+              imageAlt: "Metal basket of raw chicken eggs on marble surface."
             },
             {
               name: "Fresh Butter",
