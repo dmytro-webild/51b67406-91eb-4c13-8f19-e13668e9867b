@@ -268,8 +268,8 @@ export default function HomePage() {
           errorText="Could not send. Please call  directly."
           details={[
             "Address: Abbas Colony Main Bazar Jagna, Gujranwala",
-            "Call / WhatsApp: ",
-            "Timings: 7:00 AM - 11:00 PM (Daily)"
+            "Call / WhatsApp: 03456541412",
+            "Timings: 6:30 AM - 10:00 PM (Daily)"
           ]}
           imageSrc="photo://pakistani grocery store counter with spices and rice"
           imageAlt="Sohail General Store front in Abbas Colony Jagna Gujranwala"
