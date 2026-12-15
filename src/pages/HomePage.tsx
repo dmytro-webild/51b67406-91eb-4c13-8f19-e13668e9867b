@@ -238,7 +238,7 @@ export default function HomePage() {
               description: "We are located at Abbas Colony Main Bazar, Jagna, Gujranwala, Punjab, Pakistan. Conveniently accessible for all nearby residents."
             },
             {
-              title: "Basmati . Adhwaar . And Every Best Quality Rice",
+              title: "What kind of rice we offer ?",
               description: "We stock all top varieties including Super Kernel Basmati, 1121 Steam Basmati, Kainat 1121, Adhwaar Basmati, Super Sella (Biryani Rice), Broken Basmati (Tota for Khichdi/Kheer), and every best quality rice in Gujranwala."
             },
             {
