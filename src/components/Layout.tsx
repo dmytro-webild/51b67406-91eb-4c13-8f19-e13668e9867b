@@ -75,7 +75,7 @@ export default function Layout() {
                   href: ""
                 },
                 {
-                  label: "WhatsApp Order",
+                  label: "",
                   href: "https://wa.me/923006451234"
                 }
               ]
