@@ -130,8 +130,8 @@ export default function HomePage() {
             {
               name: "Pakistani Biscuits & Lays Chips",
               price: "Rs. 50 - 150",
-              imageSrc: "https://img.b2bpic.net/free-photo/bottles-milk-arrangement-still-life_23-2150642901.jpg?_wi=1",
-              imageAlt: "lays chips and sooper biscuits packets"
+              imageSrc: "https://img.b2bpic.net/free-photo/vegetables-arrangement-market_23-2149050775.jpg",
+              imageAlt: "Vegetables arrangement in market"
             },
             {
               name: "Everyday Cosmetics & Soaps",
