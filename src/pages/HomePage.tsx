@@ -83,7 +83,7 @@ export default function HomePage() {
           items={[
             {
               name: "Whole Milk",
-              price: "$3.50",
+              price: "260 per kg",
               imageSrc: "https://img.b2bpic.net/free-photo/bottles-milk-arrangement-still-life_23-2150642896.jpg",
               imageAlt: "glass milk bottles and jug"
             },
