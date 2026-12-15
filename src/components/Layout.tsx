@@ -75,7 +75,7 @@ export default function Layout() {
                   href: "tel:03456541412"
                 },
                 {
-                  label: "WhatsApp: 03456541412",
+                  label: "WhatsApp:  03456541412",
                   href: "https://wa.me/923456541412"
                 }
               ]
