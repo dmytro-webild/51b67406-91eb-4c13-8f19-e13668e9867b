@@ -101,7 +101,7 @@ export default function HomePage() {
             },
             {
               name: "Fresh Cream",
-              price: "$4.50",
+              price: "1400 per kg",
               imageSrc: "https://img.b2bpic.net/free-photo/metallic-bucket-full-healthy-chocolate-pads-corn-flakes-with-glass-jug-milk_114579-68558.jpg",
               imageAlt: "cereal and milk for breakfast"
             },
@@ -113,13 +113,13 @@ export default function HomePage() {
             },
             {
               name: "Fresh Butter",
-              price: "$6.00",
+              price: "600 per kg",
               imageSrc: "https://img.b2bpic.net/free-photo/cheese-appetizer_23-2148145230.jpg",
               imageAlt: "cheese appetizer on a wooden table"
             },
             {
               name: "Special Milk",
-              price: "$4.00",
+              price: "260 per kg ",
               imageSrc: "https://img.b2bpic.net/free-photo/bottles-milk-arrangement-still-life_23-2150642900.jpg",
               imageAlt: "milk bottles and metal bucket"
             }
