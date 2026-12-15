@@ -123,8 +123,8 @@ const FooterWordmarkMarquee = ({
   newsletterTitle = "Get Daily Rate Updates & Offers",
   emailLabel = "Mobile / WhatsApp Number*",
   submitText = "Get Rate Updates",
-  imageSrc = "photo://pakistani grocery store counter with spices and rice",
-  imageAlt = "Sohail General Store storefront in Abbas Colony Jagna Gujranwala",
+  imageSrc = "https://img.b2bpic.net/free-photo/product-branding-packaging_23-2150965869.jpg",
+  imageAlt = "Product branding packaging",
   caption = "/ Abbas Colony Main Bazar Jagna, Gujranwala, Punjab, Pakistan",
   columns = [],
   copyright = "© 2026 Sohail General Store. All rights reserved.",
@@ -148,10 +148,10 @@ const FooterWordmarkMarquee = ({
   });
 
   const defaultItems: Item[] = [
-    { imageSrc: imageSrc || "photo://pakistani grocery store counter with spices and rice", imageAlt },
-    { imageSrc: "photo://pakistani basmati rice grains in burlap sack" },
-    { imageSrc: "photo://cooking oil bottles and ghee canisters on supermarket shelf" },
-    { imageSrc: "photo://pakistani biscuits lays chips and snacks on shelf" },
+    { imageSrc: imageSrc || "https://img.b2bpic.net/free-photo/elderly-woman-shopping-customer-day_23-2151638518.jpg", imageAlt },
+    { imageSrc: "https://img.b2bpic.net/free-photo/top-view-raw-rice-inside-bag-grey-surface_140725-90599.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/pasta-nests-wooden-board-with-flour-eggs-olive-oil_114579-37315.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/top-view-crackers-bowls-white-wooden-horizontal-1_176474-1230.jpg" },
   ];
 
   useEffect(() => {
