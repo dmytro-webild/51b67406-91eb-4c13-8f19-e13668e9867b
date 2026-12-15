@@ -52,8 +52,8 @@ export default function Layout() {
           emailLabel="Mobile / WhatsApp Number*"
           emailPlaceholder=""
           submitText="Get Rate Updates"
-          imageSrc="photo://pakistani grocery store counter with spices and rice"
-          imageAlt="Sohail General Store storefront with fresh groceries in Abbas Colony Jagna Gujranwala"
+          imageSrc="https://img.b2bpic.net/free-photo/close-up-ancient-greece-ingredients_23-2151026703.jpg"
+          imageAlt="Close up on ancient greece ingredients"
           caption="/Abbas Colony Main Bazar Jagna, Gujranwala, Punjab, Pakistan"
           columns={[
             {
