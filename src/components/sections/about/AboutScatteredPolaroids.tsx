@@ -1,142 +1,142 @@
-import { useRef, type CSSProperties, type ReactNode } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef, type ReactNode } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
+import { useImageReady } from "@/components/kit/kitMotion";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { useKitMotion } from "@/components/kit/kitMotion";
-import ImageScrollParallax from "@/components/animation/ImageScrollParallax";
-import SnellenbergWordRise from "@/components/kit/SnellenbergWordRise";
-import ToastedSticker from "@/components/kit/ToastedSticker";
+import PopWords, { backOut } from "@/components/animation/PopWords";
+import PeelSticker from "@/components/animation/PeelSticker";
+import NudgeOnLeave from "@/components/animation/NudgeOnLeave";
+import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
+import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Photo = { imageSrc: string; imageAlt?: string; caption?: string; sticker?: string };
+type PolaroidItem = {
+  imageSrc: string;
+  imageAlt?: string;
+  caption?: string;
+  sticker?: string;
+};
 
 type AboutScatteredPolaroidsProps = {
   label?: string;
   title?: string;
-  items?: Photo[];
+  description?: string;
+  items?: PolaroidItem[];
   ariaLabel?: string;
   className?: string;
 };
 
-const px = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`;
-
-const defaultItems: Photo[] = [
-  { imageSrc: px(774909), caption: "Irresistibly good", sticker: "made with care" },
-  { imageSrc: px(1410235), caption: "Vegan? Keto? All served", sticker: "fresh and local" },
-  { imageSrc: px(1813466), caption: "Coffee all day" },
-  { imageSrc: px(1639557), caption: "Toasted to order" },
-  { imageSrc: px(3171837), caption: "Bring the whole table" },
+const FRAMES = [
+  { tilt: -5, place: "relative z-10 w-[72%]" },
+  { tilt: 6, place: "absolute right-0 bottom-[-8%] z-20 w-[48%]" },
 ];
 
-const slots = [
-  { x: 48, y: -22, w: 26, hr: 6 / 5, ratio: "aspect-[5/6]", speed: -0.5, strength: 0.18 },
-  { x: 2, y: 4, w: 22, hr: 6 / 5, ratio: "aspect-[5/6]", speed: 0.35, strength: 0.12 },
-  { x: 78, y: -8, w: 20, hr: 9 / 7, ratio: "aspect-[7/9]", speed: -0.7, strength: 0.22 },
-  { x: 33, y: 24, w: 24, hr: 5 / 4, ratio: "aspect-[4/5]", speed: 0.25, strength: 0.15 },
-  { x: 74, y: 30, w: 24, hr: 4 / 3, ratio: "aspect-[3/4]", speed: -0.45, strength: 0.25 },
-  { x: 6, y: 44, w: 20, hr: 1, ratio: "aspect-[1/1]", speed: 0.6, strength: 0.1 },
-];
-
-const pageStep = 96;
-const captionRoom = 5;
-
-const glyphs = ["smile", "star", "heart"] as const;
-
-type DriftProps = { speed: number; className?: string; style?: CSSProperties; children: ReactNode };
-
-const Drift = ({ speed, className, style, children }: DriftProps) => {
+const TiltedPhoto = ({ index, reduce, className, children }: { index: number; reduce: boolean | null; className?: string; children: ReactNode }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [`${speed * 8}vw`, `${speed * -8}vw`]);
-
+  const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
+  const ready = useImageReady(ref, inView);
   return (
-    <motion.div ref={ref} style={{ ...style, y: reduce ? 0 : y }} className={cn("will-change-transform", className)}>
+    <motion.div
+      ref={ref}
+      initial={reduce ? false : { opacity: 0, scale: 0.5, y: 40 }}
+      animate={inView && ready ? { opacity: 1, scale: 1, y: 0 } : undefined}
+      transition={{ duration: 0.7, ease: backOut(2.2), delay: index * 0.15, opacity: { duration: 0.25, delay: index * 0.15 } }}
+      className={className}
+    >
       {children}
     </motion.div>
   );
 };
 
 const AboutScatteredPolaroids = ({
-  label = "Why toasted buns?",
-  title = "Everything you enjoy, toasted exactly how you like it, with a smirk on the side",
-  items = defaultItems,
+  label = "Abbas Colony Main Bazar Jagna",
+  title = "Fresh Stock, Genuine Quality & Fair Rates Everyday",
+  description = "Sohail General Store delivers top-quality Pakistani grocery essentials directly to families in Gujranwala. From premium 1121 steam Basmati rice to fresh daalls, authentic spices, and daily household products.",
+  items = [],
   ariaLabel,
   className,
 }: AboutScatteredPolaroidsProps) => {
   const reduce = useReducedMotion();
-  const kit = useKitMotion();
-  const place = (index: number) => {
-    const slot = slots[index % slots.length];
-    return { slot, top: slot.y + Math.floor(index / slots.length) * pageStep };
-  };
-  const canvasHeight = items.reduce((max, _, index) => {
-    const { slot, top } = place(index);
-    return Math.max(max, top + slot.w * slot.hr + captionRoom);
-  }, 0);
+  const photos = items.slice(0, 2);
+  const facts = items.map((item) => item.caption || item.sticker).filter(Boolean) as string[];
 
   return (
-    <section aria-label={ariaLabel ?? title ?? "About"} className={cn("relative z-10 overflow-x-clip bg-background py-[var(--section-space)] text-foreground", className)}>
-      <div className="mx-auto w-[var(--container)] [container-type:inline-size]">
-        {(label || title) && (
-          <div className="flex flex-col gap-[clamp(0.75rem,1.4vw,1.25rem)] pb-[clamp(4rem,12vw,5rem)] lg:w-[44%] lg:pb-[4cqw]">
-            {label && (
-              <motion.p
-                initial={reduce ? false : { opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: kit.base, ease: kit.ease }}
-                className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] before:content-['/']"
-              >
-                {label}
-              </motion.p>
-            )}
-            {title && (
-              <SnellenbergWordRise
-                tag="h2"
-                text={title}
-                className="text-balance text-[length:var(--text-h1)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
-              />
-            )}
-          </div>
-        )}
-        <div style={{ "--canvas-h": `${canvasHeight}cqw` } as CSSProperties} className="relative grid grid-cols-2 gap-x-[var(--gap)] gap-y-[clamp(2rem,5vw,3rem)] lg:block lg:h-[var(--canvas-h)]">
-        {items.map((item, index) => {
-          const { slot, top } = place(index);
-          const sticker = item.sticker ? glyphs[index % glyphs.length] : null;
-          return (
-            <Drift
-              key={index}
-              speed={slot.speed}
-              style={{ "--x": `${slot.x}%`, "--y": `${top}cqw`, "--w": `${slot.w}%` } as CSSProperties}
-              className={cn("relative col-span-1 min-w-0 lg:absolute lg:left-[var(--x)] lg:top-[var(--y)] lg:mt-0 lg:w-[var(--w)]", index % 2 === 1 ? "mt-[18vw]" : "mt-0")}
-            >
-              <div className="relative">
-                <ImageScrollParallax imageSrc={item.imageSrc} imageAlt={item.imageAlt ?? item.caption ?? ""} strength={slot.strength} className={cn("rounded-[var(--radius-image)]", slot.ratio)} />
-                {sticker && (
-                  <ToastedSticker
-                    text={item.sticker}
-                    glyph={sticker}
-                    delay={0.2}
-                    className={cn("absolute -top-5 size-14 lg:-top-10 lg:size-24", index % 2 === 0 ? "-right-3 lg:-right-10" : "-left-3 lg:-left-10")}
-                  />
-                )}
-              </div>
-              {item.caption && (
-                <motion.p
-                  initial={reduce ? false : { opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
-                  className="mt-3 max-w-[18em] font-mono text-[length:var(--text-label)] uppercase leading-[1.5] tracking-[var(--label-tracking)] [overflow-wrap:anywhere] before:content-['/']"
+    <section aria-label={ariaLabel || title} className={cn("relative isolate overflow-x-clip py-[var(--section-space)] bg-background text-foreground", className)}>
+      <div className="relative mx-auto grid w-[var(--container)] items-center gap-[calc(var(--gap)*5)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-[calc(var(--gap)*4)] xl:gap-[calc(var(--gap)*7)]">
+        <div className={cn("relative mx-auto w-[86%] max-w-[30rem] lg:w-full lg:max-w-none", photos.length > 1 && "mb-[8%]")}>
+          {photos.map((item, index) => {
+            const frame = FRAMES[index % FRAMES.length];
+            return (
+              <TiltedPhoto key={index} index={index} reduce={reduce} className={cn(frame.place, photos.length === 1 && "w-full")}>
+                <NudgeOnLeave rotate={frame.tilt} className="aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-image)] shadow-[0_0_0_clamp(4px,0.45vw,7px)_var(--title-stroke-color,var(--card))] bg-card p-3">
+                  <div className="aspect-[4/3] w-full overflow-hidden rounded-md mb-3">
+                    <Media src={item.imageSrc} alt={item.imageAlt || ""} aria-hidden={!item.imageAlt} draggable={false} loading="lazy" decoding="async" className="size-full object-cover" />
+                  </div>
+                  {item.caption && (
+                    <p className="text-center font-[family-name:var(--font-heading)] text-[length:var(--text-body)] leading-tight uppercase text-foreground">{item.caption}</p>
+                  )}
+                </NudgeOnLeave>
+              </TiltedPhoto>
+            );
+          })}
+          {items[0]?.sticker && (
+            <PeelSticker
+              imageSrc={items[0].imageSrc}
+              imageAlt={items[0].sticker}
+              rotate={-9}
+              delay={0.35}
+              className="absolute -top-[6%] -left-[4%] z-30 aspect-square w-[30%]"
+            />
+          )}
+        </div>
+
+        <div className="relative z-20 flex min-w-0 flex-col items-start">
+          {label && (
+            <PopWords
+              text={label}
+              tag="p"
+              className="relative mb-[0.5em] w-fit max-w-full -rotate-[7deg] font-[family-name:var(--font-display,var(--font-heading))] text-[length:var(--text-h3)] leading-[0.9] uppercase text-primary [-webkit-text-stroke:calc(var(--title-stroke,0.067em)*3)_var(--title-stroke-color,#fff)] [paint-order:stroke_fill]"
+            />
+          )}
+          {title && (
+            <PopWords
+              text={title}
+              tag="h2"
+              size="var(--about-size)"
+              className="w-full text-balance [--about-size:var(--text-h1)] lg:[--about-size:min(var(--text-h1),8vw)] font-[family-name:var(--font-heading)] font-[var(--heading-weight)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] uppercase text-primary [-webkit-text-stroke:var(--title-stroke,0.067em)_var(--title-stroke-color,#fff)] [paint-order:stroke_fill] [overflow-wrap:break-word]"
+            />
+          )}
+          {description && (
+            <MaskedLineReveal
+              text={description}
+              tag="p"
+              delay={0.25}
+              duration={1.4}
+              stagger={0.12}
+              from="100%"
+              ease={[0.23, 1, 0.32, 1]}
+              margin=""
+              className="mt-[calc(var(--gap)*2.5)] w-full max-w-[34rem] text-[length:var(--text-body-lg)] leading-[1.35]"
+            />
+          )}
+          {facts.length > 0 && (
+            <ul className="mt-[calc(var(--gap)*3)] flex flex-wrap gap-[var(--gap)]">
+              {facts.map((fact, i) => (
+                <motion.li
+                  key={i}
+                  initial={reduce ? false : { opacity: 0, scale: 0.4 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, margin: "" }}
+                  transition={{ duration: 0.55, ease: backOut(2.35), delay: 0.4 + i * 0.08 }}
+                  style={{ rotate: i % 2 ? 3 : -3 }}
+                  className="rounded-[var(--radius-button)] bg-secondary px-[1em] pt-[0.45em] pb-[0.35em] text-secondary-foreground shadow-[0_0_0_clamp(2px,0.25vw,3.5px)_var(--title-stroke-color,#fff)]"
                 >
-                  {item.caption}
-                </motion.p>
-              )}
-            </Drift>
-          );
-        })}
+                  <p className="text-[length:var(--text-body)] leading-none whitespace-nowrap uppercase">{fact}</p>
+                </motion.li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </section>

@@ -1,138 +1,140 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import ImageScrollParallax from "@/components/animation/ImageScrollParallax";
-import SnellenbergWordRise from "@/components/kit/SnellenbergWordRise";
-import ToastedSticker from "@/components/kit/ToastedSticker";
+import PopWords, { backOut } from "@/components/animation/PopWords";
+import WaveEdge from "@/components/animation/WaveEdge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Faq = { title: string; description: string };
+type FaqItem = {
+  title: string;
+  description: string;
+};
 
 type FaqSlashListProps = {
   label?: string;
   title?: string;
   description?: string;
+  items?: FaqItem[];
   imageSrc?: string;
   imageAlt?: string;
   sticker?: string;
-  items?: Faq[];
+  edges?: "both" | "top" | "bottom" | "none";
+  topColor?: string;
   ariaLabel?: string;
   className?: string;
 };
 
-const DEFAULT_ITEMS: Faq[] = [
-  { title: "Do you take reservations?", description: "We hold tables for groups of six or more. Smaller groups walk in, the wait is rarely long." },
-  { title: "Is brunch served all day?", description: "Yes. Pancakes, eggs and toast run from open to close, burgers join from 11." },
-  { title: "Do you have vegan options?", description: "Every section of the menu has one, including a plant patty on a toasted vegan bun." },
-  { title: "How do workshops work?", description: "Book a seat online, show up hungry, and leave with recipes and a full belly." },
-];
+const TILTS = [-3, 2.5, -2, 3];
 
 const FaqSlashList = ({
-  label = "/Good to know",
-  title = "Questions we hear at the counter",
-  description = "Still curious? Ask us anything at the counter or drop us a line.",
-  imageSrc = "https://images.pexels.com/photos/1813466/pexels-photo-1813466.jpeg?auto=compress&cs=tinysrgb&w=800",
-  imageAlt = "",
-  sticker = "ask away",
-  items = DEFAULT_ITEMS,
+  label = "/ Store FAQ",
+  title = "Questions Answered for Our Valued Customers",
+  description = "Everything you need to know about our products, rates, location in Jagna Gujranwala, and home delivery.",
+  items = [],
+  edges = "both",
+  topColor = "var(--background)",
   ariaLabel,
   className,
 }: FaqSlashListProps) => {
-  const [open, setOpen] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
   const reduce = useReducedMotion();
-  const kit = useKitMotion();
+  const kitMotion = useKitMotion();
+  const uid = useId();
+  const top = edges === "both" || edges === "top";
+  const bottom = edges === "both" || edges === "bottom";
 
   return (
-    <section aria-label={ariaLabel ?? title ?? "Frequently asked questions"} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
-      <div className="mx-auto grid w-[var(--container)] gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
-        <div className="flex flex-col items-start gap-[clamp(0.75rem,1.4vw,1.25rem)] lg:sticky lg:top-[clamp(5rem,12svh,8rem)]">
-          {label && (
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: kit.base, ease: kit.ease }}
-              className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-foreground"
-            >
-              {label}
-            </motion.p>
-          )}
-          {title && (
-            <SnellenbergWordRise
-              tag="h2"
-              text={title}
-              className="max-w-[14em] text-balance text-[length:var(--text-h1)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] text-foreground [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
-            />
-          )}
-          {description && (
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
-              className="max-w-[28em] text-[length:var(--text-body)] leading-[1.5] text-muted-foreground"
-            >
-              {description}
-            </motion.p>
-          )}
-          {imageSrc && (
-            <div className="relative mt-[clamp(1rem,2.4vw,2rem)] w-[min(calc(100%-2.5rem),17rem)]">
-              <ImageScrollParallax imageSrc={imageSrc} imageAlt={imageAlt} strength={0.2} className="aspect-square rounded-[var(--radius-image)]" />
-              {sticker && <ToastedSticker text={sticker} glyph="smile" delay={0.2} className="absolute -right-10 top-6 size-20 lg:-right-12 lg:size-24" />}
-            </div>
-          )}
-        </div>
-        <ul className="border-b border-border">
+    <section
+      aria-label={ariaLabel ?? title}
+      className={cn(
+        "relative isolate z-[1] bg-secondary text-secondary-foreground [--wave-h:clamp(5rem,16vw,18.75rem)]",
+        top && "pt-[calc(var(--wave-h)*0.6)]",
+        bottom && "mb-[calc(var(--wave-h)*0.55)]",
+        className
+      )}
+    >
+      {top && <WaveEdge side="top" inside color={topColor} />}
+      {bottom && <WaveEdge side="bottom" className="text-secondary" />}
+
+      <div className="relative mx-auto flex w-[var(--container)] flex-col items-center py-[var(--section-space)]">
+        {label && (
+          <PopWords
+            text={label}
+            tag="p"
+            className="relative z-10 mb-[0.5em] w-fit max-w-full -rotate-[7deg] px-[0.2em] font-[family-name:var(--font-display,var(--font-heading))] text-[length:var(--text-h3)] leading-[0.9] uppercase text-primary [-webkit-text-stroke:calc(var(--title-stroke,0.067em)*3)_var(--title-stroke-color,#fff)] [paint-order:stroke_fill]"
+          />
+        )}
+        {title && (
+          <PopWords
+            text={title}
+            tag="h2"
+            size="var(--text-h1)"
+            className="w-full text-balance text-center font-[family-name:var(--font-heading)] font-[var(--heading-weight)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] uppercase text-primary [-webkit-text-stroke:var(--title-stroke,0.067em)_var(--title-stroke-color,#fff)] [paint-order:stroke_fill] [overflow-wrap:break-word]"
+          />
+        )}
+        {description && (
+          <p className="mt-3 max-w-2xl text-center text-[length:var(--text-body-lg)] leading-[1.35] text-secondary-foreground/80">
+            {description}
+          </p>
+        )}
+
+        <div className="mt-[calc(var(--section-space)*0.5)] flex w-full max-w-[60rem] flex-col gap-[calc(var(--gap)*1.25)]">
           {items.map((item, index) => {
-            const isOpen = open === index;
+            const open = openIndex === index;
+            const tilt = TILTS[index % TILTS.length];
             return (
-              <motion.li
+              <motion.div
                 key={index}
-                initial={reduce ? false : { opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: kit.base, ease: kit.ease, delay: Math.min(index, 6) * 0.06 }}
-                className="border-t border-border"
+                initial={reduce ? false : { opacity: 0, scale: 0.85, rotate: tilt }}
+                whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                viewport={{ once: true, margin: "" }}
+                transition={{ duration: 0.5, ease: backOut(2.2), delay: (index % 4) * 0.06 }}
+                className="kit-card overflow-hidden bg-card text-foreground shadow-[0_0_0_clamp(2px,0.25vw,3.5px)_var(--title-stroke-color,#fff)]"
               >
-                <h3 className="text-[length:var(--text-h3)] leading-[1.2] tracking-[var(--heading-tracking)] text-foreground [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">
                 <button
                   type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpen(isOpen ? null : index)}
-                  className="group flex w-full cursor-pointer items-start justify-between gap-[clamp(1rem,3vw,2rem)] py-[clamp(1.25rem,2vw,1.75rem)] text-left [overflow-wrap:anywhere]"
+                  aria-expanded={open}
+                  aria-controls={`${uid}-${index}`}
+                  onClick={() => setOpenIndex(open ? null : index)}
+                  className="flex w-full cursor-pointer items-center justify-between gap-[1rem] px-[clamp(1.1rem,2.2vw,2rem)] py-[clamp(1rem,1.6vw,1.5rem)] text-left"
                 >
-                  {item.title}
-                  <motion.div
+                  <h3 className="min-w-0 font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] leading-[1] uppercase text-foreground [overflow-wrap:break-word]">
+                    {item.title}
+                  </h3>
+                  <div
                     aria-hidden="true"
-                    animate={{ rotate: isOpen ? 45 : 0 }}
-                    transition={reduce ? { duration: 0 } : { duration: kit.fast, ease: kit.ease }}
-                    className={cn("relative mt-[0.1em] grid size-9 shrink-0 place-items-center rounded-full border transition-colors duration-[var(--dur-fast)]", isOpen ? "border-foreground bg-foreground text-background" : "border-border text-foreground group-hover:border-foreground")}
+                    className={cn(
+                      "relative size-[clamp(2.25rem,3vw,2.75rem)] shrink-0 rounded-full bg-primary text-primary-foreground transition-transform duration-500 ease-[cubic-bezier(0.34,1.9,0.64,1)]",
+                      open && "rotate-[135deg]"
+                    )}
                   >
-                    <div className="absolute h-px w-3.5 bg-current" />
-                    <div className="absolute h-3.5 w-px bg-current" />
-                  </motion.div>
+                    <div className="absolute top-1/2 left-1/2 h-[2.5px] w-[44%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-current" />
+                    <div className="absolute top-1/2 left-1/2 h-[44%] w-[2.5px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-current" />
+                  </div>
                 </button>
-                </h3>
                 <AnimatePresence initial={false}>
-                  {isOpen && (
+                  {open && (
                     <motion.div
-                      initial={reduce ? false : { height: 0, opacity: 0 }}
+                      id={`${uid}-${index}`}
+                      initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
-                      exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                      transition={{ duration: kit.fast * 1.4, ease: kit.ease }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: kitMotion.base * 0.7, ease: kitMotion.ease }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-[36em] pb-[clamp(1.25rem,2vw,1.75rem)] pr-[clamp(1rem,6vw,3.5rem)] text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">{item.description}</p>
+                      <p className="max-w-[46rem] px-[clamp(1.1rem,2.2vw,2rem)] pb-[clamp(1.1rem,1.8vw,1.75rem)] text-[length:var(--text-body-lg)] leading-[1.35] text-muted-foreground">
+                        {item.description}
+                      </p>
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </motion.li>
+              </motion.div>
             );
           })}
-        </ul>
+        </div>
       </div>
     </section>
   );
