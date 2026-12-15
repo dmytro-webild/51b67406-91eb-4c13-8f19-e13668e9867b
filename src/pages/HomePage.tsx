@@ -12,29 +12,36 @@ export default function HomePage() {
     <>
       <LoaderPanelFlick
         images={[
-          "https://img.b2bpic.net/free-photo/bottles-milk-arrangement-still-life_23-2150642901.jpg",
-          "https://img.b2bpic.net/free-photo/herd-cows-lying-grazing-grassy-pasture-farm_181624-30769.jpg",
-          "https://img.b2bpic.net/free-photo/bottles-milk-arrangement-still-life_23-2150642900.jpg",
-          "https://img.b2bpic.net/free-photo/fresh-cottage-cheese-blue-tablecloth-background_123827-20470.jpg",
-          "https://img.b2bpic.net/free-photo/ortrait-young-redhead-woman-holding-bottle-with-milk_171337-15672.jpg"
+          "photo://pakistani basmati rice grains in burlap sack",
+          "photo://cooking oil bottles and ghee canisters on supermarket shelf",
+          "photo://dry spices haldi lal mirch and shan masala packets",
+          "photo://pakistani pulses daal chana moong masoor in bowls",
+          "photo://pakistani biscuits lays chips and snacks on shelf"
         ]}
-        label="/ Fresh morning milking"
-        caption="/ 100% pure organic dairy"
+        label="/ Sohail General Store"
+        caption="/ Abbas Colony Main Bazar Jagna, Gujranwala"
       />
 
       <div id="hero" data-webild-section="HeroWordmarkWindow" data-webild-section-id="HeroWordmarkWindow-1" data-section="hero" data-scene>
         <HeroWordmarkWindow
-          title="Goraya Dairy"
-          description="Pure organic milk and dairy delivered fresh from our farm to your home daily."
-          imageSrc="https://img.b2bpic.net/free-photo/bottles-milk-arrangement-still-life_23-2150642901.jpg?_wi=1"
-          imageAlt="milk bottles in wooden crate"
-          leftLabel="/Since 1998"
-          rightLabel="/Scroll down"
+          title="Sohail General Store"
+          description="Your trusted neighborhood Kiryana & Superstore in Abbas Colony Main Bazar Jagna, Gujranwala. Premium Rice (4-6 types), fresh Daalls, Cooking Oils, Ghee, Kitchen Dry Masalas, Lays, Pakistani Biscuits & Everyday Cosmetics."
+          imageSrc="photo://pakistani grocery store counter with spices and rice"
+          imageAlt="Sohail General Store front in Abbas Colony Main Bazar Jagna Gujranwala"
+          leftLabel="/ Jagna Gujranwala"
+          rightLabel="/ Explore Items"
           marquee={[
-            "100% Pure Raw Milk",
-            "Farm Fresh Daily",
-            "Doorstep Delivery"
+            "4-6 Rice Varieties",
+            "Clean Daalls & Pulses",
+            "Sufi & Dalda Oils & Ghee",
+            "National & Shan Spices",
+            "Lays & Pakistani Biscuits",
+            "Everyday Cosmetics"
           ]}
+          primaryButton={{
+            text: "Order Now: ",
+            href: ""
+          }}
           introDelay={3}
           handoff
         />
@@ -42,35 +49,38 @@ export default function HomePage() {
 
       <div id="about" data-webild-section="AboutScatteredPolaroids" data-webild-section-id="AboutScatteredPolaroids-1" data-section="about">
         <AboutScatteredPolaroids
-          label="Pure & Fresh Daily"
-          title="Our Commitment to Pure Dairy"
+          label="Abbas Colony Main Bazar Jagna"
+          title="Fresh Stock, Genuine Quality & Fair Rates Everyday"
           items={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/herd-cows-grazing-pasture-daytime_181624-24132.jpg",
-              imageAlt: "cows grazing on green pasture",
-              caption: "Grazing on open green fields",
-              sticker: "100% pure milk"
+              imageSrc: "photo://pakistani basmati rice sacks super kernel",
+              imageAlt: "Sacks of premium Super Kernel and 1121 Basmati Rice",
+              caption: "6 Varieties of Pure Basmati Rice",
+              sticker: "4-6 Rice Types"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/herd-cows-lying-grazing-grassy-pasture-farm_181624-30769.jpg",
-              imageAlt: "herd of cows in pasture",
-              caption: "Glass bottles delivered fresh"
+              imageSrc: "photo://pakistani pulses daal chana moong masoor",
+              imageAlt: "Clean stone-free yellow and red pulses in bowls",
+              caption: "Clean, Stone-Free Daalls & Pulses",
+              sticker: "Fresh Stock"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/farmer-taking-care-pigs-sty_23-2148200848.jpg",
-              imageAlt: "Farmer taking care of pigs in a sty",
-              caption: "Nourished with organic fodder",
-              sticker: "farm fresh"
+              imageSrc: "photo://cooking oil banaspati ghee canisters dalda sufi",
+              imageAlt: "Canisters of Sufi Ghee and Dalda Cooking Oil",
+              caption: "Sufi, Dalda & Habib Oils & Ghee",
+              sticker: "Wholesale Rates"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/brown-white-cows-beautiful-green-alpine-meadow-austria-mountains-background_661209-187.jpg",
-              imageAlt: "cows on green alpine meadow",
-              caption: "Fresh handmade cottage cheese"
+              imageSrc: "photo://shan national spice packets dry masalas haldi mirch",
+              imageAlt: "Dry kitchen spices, Shan & National recipe mixes",
+              caption: "Pure Kitchen Spices & Masalas",
+              sticker: "Kitchen Essentials"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/breakfast-with-raspberries-dairy-products_23-2148211460.jpg",
-              imageAlt: "raspberries and dairy products",
-              caption: "Pure milk without additives"
+              imageSrc: "photo://pakistani biscuits lays chips kurkure sooper",
+              imageAlt: "Snack shelf with Lays, Sooper biscuits and Kurkure",
+              caption: "Lays, Sooper Biscuits & Snacks",
+              sticker: "Daily Fresh"
             }
           ]}
         />
@@ -78,140 +88,137 @@ export default function HomePage() {
 
       <div id="product" data-webild-section="ProductBestsellerTrack" data-webild-section-id="ProductBestsellerTrack-1" data-section="product" data-scene>
         <ProductBestsellerTrack
-          label="/Our Produce"
-          title="Fresh & Nutritious Dairy Collection"
+          label="/ Kitchen & Home Essentials"
+          title="Rice, Pulses, Ghee, Masalas, Snacks & Cosmetics"
           items={[
             {
-              name: "Whole Milk",
-              price: "260 per kg",
-              imageSrc: "https://img.b2bpic.net/free-photo/bottles-milk-arrangement-still-life_23-2150642896.jpg",
-              imageAlt: "glass milk bottles and jug"
+              name: "Super Kernel Basmati Rice",
+              price: "Rs. 320 / kg",
+              imageSrc: "photo://super kernel basmati long grain rice",
+              imageAlt: "Extra long grain Super Kernel Basmati Rice"
             },
             {
-              name: "Farm Yogurt",
-              price: "$4.00",
-              imageSrc: "https://img.b2bpic.net/free-photo/yogurt-with-berries-muesli-breakfast-bowl-isolated-white-background_123827-22944.jpg",
-              imageAlt: "Yogurt with berries and muesli for breakfast in bowl isolated on white background"
+              name: "1121 Steam Basmati Rice",
+              price: "Rs. 340 / kg",
+              imageSrc: "photo://raw aromatic basmati rice",
+              imageAlt: "Aromatic 1121 Steam Basmati Rice"
             },
             {
-              name: "Cottage Cheese",
-              price: "700 per kg",
-              imageSrc: "https://img.b2bpic.net/free-photo/dairy-products-arrangement-top-view_23-2148601729.jpg",
-              imageAlt: "assortment of dairy products"
+              name: "Daal Chana & Daal Moong",
+              price: "Rs. 260 / kg",
+              imageSrc: "photo://yellow split daal moong and chana in wooden bowl",
+              imageAlt: "High quality yellow Daal Moong and Daal Chana"
             },
             {
-              name: "Fresh Cream",
-              price: "1400 per kg",
-              imageSrc: "https://img.b2bpic.net/free-photo/metallic-bucket-full-healthy-chocolate-pads-corn-flakes-with-glass-jug-milk_114579-68558.jpg",
-              imageAlt: "cereal and milk for breakfast"
+              name: "Daal Masoor & Daal Mash",
+              price: "Rs. 280 / kg",
+              imageSrc: "photo://red masoor lentils and white mash daal",
+              imageAlt: "Pure red Daal Masoor and white Daal Mash"
             },
             {
-              name: "Desi Eggs",
-              price: "35.00 each",
-              imageSrc: "https://img.b2bpic.net/free-photo/metal-basket-raw-chicken-eggs-marble-surface_114579-43877.jpg",
-              imageAlt: "Metal basket of raw chicken eggs on marble surface."
+              name: "Sufi & Dalda Banaspati Ghee",
+              price: "Rs. 520 / L",
+              imageSrc: "photo://cooking oil bottles and ghee tin packaging",
+              imageAlt: "Sufi and Dalda Banaspati Ghee packaging"
             },
             {
-              name: "Fresh Butter",
-              price: "600 per kg",
-              imageSrc: "https://img.b2bpic.net/free-photo/cheese-appetizer_23-2148145230.jpg",
-              imageAlt: "cheese appetizer on a wooden table"
+              name: "Dry Spices (Haldi, Mirch, Zeera)",
+              price: "Rs. 150 / pack",
+              imageSrc: "photo://red chilli turmeric cumin powder spices",
+              imageAlt: "Pure ground Haldi, Lal Mirch and Zeera dry masalas"
             },
             {
-              name: "Special Milk",
-              price: "260 per kg ",
-              imageSrc: "https://img.b2bpic.net/free-photo/bottles-milk-arrangement-still-life_23-2150642900.jpg",
-              imageAlt: "milk bottles and metal bucket"
+              name: "Pakistani Biscuits & Lays Chips",
+              price: "Rs. 50 - 150",
+              imageSrc: "photo://lays chips and sooper biscuits packets",
+              imageAlt: "Lays chips, Sooper, Prince and Rio biscuits"
+            },
+            {
+              name: "Everyday Cosmetics & Soaps",
+              price: "Rs. 120 - 450",
+              imageSrc: "photo://beauty soaps shampoos and lotions",
+              imageAlt: "Brand soaps, shampoos, skin lotions and toothpaste"
             }
           ]}
           button={{
-            text: "Call to Order",
+            text: "Order via Phone / Call",
             href: "#contact-reserve-form"
           }}
         />
       </div>
 
-      <div id="testimonial" data-webild-section="TestimonialVideoCoverflow" data-webild-section-id="TestimonialVideoCoverflow-1" data-section="testimonial">
-        <TestimonialVideoCoverflow
-          label="Happy Customers"
-          title="What Our Families Say"
+      <div id="gallery-corner-masks" data-webild-section="GalleryCornerMasks" data-webild-section-id="GalleryCornerMasks-1" data-section="gallery-corner-masks">
+        <GalleryCornerMasks
+          label="Our Special Rice Collection"
+          title="6 Premium Basmati Rice Varieties Available Daily"
+          ariaLabel="Sohail General Store 6 Rice Varieties"
           items={[
             {
-              name: "Sonia S.",
-              caption: "Homemaker & Daily Customer",
-              quote: "The milk is incredibly fresh and pure, just as promised.",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-beautiful-woman-bathrobe-eating-cereals-breakfast-leans-kitchen-worktop_1258-193214.jpg",
-              imageAlt: "Portrait of young beautiful woman in bathrobe eating cereals for breakfast leans on kitchen worktop"
+              imageSrc: "photo://raw white basmati rice long grain",
+              imageAlt: "1. Super Kernel Basmati Rice",
+              caption: "1. Super Kernel Basmati (Aged & Fragrant)"
             },
             {
-              name: "Rahul V.",
-              caption: "Customer since 2022",
-              quote: "Reliable quality and great customer support from Goraya Dairy.",
-              imageSrc: "https://img.b2bpic.net/free-photo/milk-cereals_23-2147987777.jpg",
-              imageAlt: "Milk and cereals"
+              imageSrc: "photo://steam basmati rice 1121 extra long",
+              imageAlt: "2. 1121 Steam Basmati Rice",
+              caption: "2. 1121 Steam Basmati (Non-sticky, Long Grain)"
             },
             {
-              name: "Anita G.",
-              caption: "Parent of two",
-              quote: "My kids love the milk! It's the freshest we've found.",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-supermarket-with-vegetables-fruits-buying-groceries_169016-19326.jpg",
-              imageAlt: "mother and child with milk"
+              imageSrc: "photo://kainat 1121 basmati rice",
+              imageAlt: "3. Kainat 1121 Basmati Rice",
+              caption: "3. Kainat 1121 Rice (Export Quality)"
             },
             {
-              name: "Vikram S.",
-              caption: "Working Professional",
-              quote: "Professional delivery and authentic taste. Highly recommended.",
-              imageSrc: "https://img.b2bpic.net/free-photo/senior-man-drinking-goat-milk_23-2148673069.jpg",
-              imageAlt: "senior man drinking a glass of milk"
+              imageSrc: "photo://golden sella basmati rice",
+              imageAlt: "4. Super Sella Basmati Rice",
+              caption: "4. Super Sella Basmati (Perfect for Biryani)"
             },
             {
-              name: "Meera K.",
-              caption: "Loyal Customer",
-              quote: "I have been a regular customer for years. Absolutely pure.",
-              imageSrc: "https://img.b2bpic.net/free-photo/smiley-girl-holding-glass-milk-with-copy-space_23-2148399091.jpg",
-              imageAlt: "young woman holding glass of milk"
+              imageSrc: "photo://broken basmati rice tota",
+              imageAlt: "5. Tota / Broken Basmati Rice",
+              caption: "5. Tota / Broken Rice (For Kheer & Khichdi)"
+            },
+            {
+              imageSrc: "photo://brown basmati whole grain rice",
+              imageAlt: "6. Whole Grain Brown Basmati Rice",
+              caption: "6. Whole Grain Brown Rice (Healthy Choice)"
             }
           ]}
         />
       </div>
 
-      <div id="gallery-corner-masks" data-webild-section="GalleryCornerMasks" data-webild-section-id="GalleryCornerMasks-1" data-section="gallery-corner-masks">
-        <GalleryCornerMasks
-          label="Community Partners"
-          title="Trusted by Local Families & Partners"
-          ariaLabel="Goraya Dairy Farm community gallery"
+      <div id="testimonial" data-webild-section="TestimonialVideoCoverflow" data-webild-section-id="TestimonialVideoCoverflow-1" data-section="testimonial">
+        <TestimonialVideoCoverflow
+          label="Neighborhood Reviews"
+          title="What Abbas Colony & Jagna Residents Say"
           items={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-shot-cows-grazing-farm-grassland_181624-59078.jpg",
-              imageAlt: "Beautiful shot of cows grazing in a farm grassland",
-              caption: "Our Pure Pasture Cows"
+              name: "Muhammad Tariq",
+              caption: "Resident, Abbas Colony Jagna",
+              quote: "Sohail General Store always has the best 1121 Steam Basmati rice and fresh Daalls. Very honest weighing and reasonable prices.",
+              imageSrc: "photo://pakistani man smiling in market",
+              imageAlt: "Customer Muhammad Tariq in Gujranwala"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/bottles-milk-arrangement-still-life_23-2150642889.jpg",
-              imageAlt: "Bottles of milk arrangement still life",
-              caption: "Fresh Daily Milk Delivery"
+              name: "Mrs. Shahid",
+              caption: "Homemaker, Main Bazar Jagna",
+              quote: "I buy all my kitchen spices, Sufi Ghee, Shan masalas, and daily soaps from Sohail Store. Quick home delivery as well!",
+              imageSrc: "photo://pakistani family woman shopping groceries",
+              imageAlt: "Customer Mrs. Shahid shopping"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/bottle-with-glass-milk-butter-cake-white-wooden-table_1150-6103.jpg",
-              imageAlt: "Bottle with glass of milk and butter cake on white wooden table."
+              name: "Rana Usman",
+              caption: "Local Resident, Gujranwala",
+              quote: "Great variety of Lays, Sooper biscuits for kids and genuine Dalda oil. Highly recommended store in Jagna!",
+              imageSrc: "photo://happy customer with grocery bag",
+              imageAlt: "Customer Rana Usman"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/fresh-cottage-cheese-blue-tablecloth-background_123827-20470.jpg",
-              imageAlt: "cottage cheese on a wooden spoon",
-              caption: "Organic Farm Cottage Cheese"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/top-view-cheese-composition-black-background_23-2148432605.jpg",
-              imageAlt: "Top view cheese composition on black background"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/happy-ethnic-curly-woman-drinks-lactose-free-beverage-holds-bottle-almond-coconut-milk-looks-upwards-smiles-positively-isolated-blue-wall-copy-space-your-information_273609-38305.jpg",
-              imageAlt: "Happy ethnic curly woman drinks lactose free beverage, holds bottle of almond or coconut milk, looks upwards, smiles positively, isolated over blue wall, copy space for your information",
-              caption: "Trusted by Local Families"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/vertical-shot-white-calves-farm_181624-18195.jpg",
-              imageAlt: "Vertical shot of white calves in the farm"
+              name: "Chaudhry Bilal",
+              caption: "Abbas Colony Resident",
+              quote: "They carry 6 different types of rice so you can pick whatever fits your budget. Excellent service by brother Sohail.",
+              imageSrc: "photo://pakistani gentleman smiling customer",
+              imageAlt: "Customer Chaudhry Bilal"
             }
           ]}
         />
@@ -219,26 +226,32 @@ export default function HomePage() {
 
       <div id="faq-slash-list" data-webild-section="FaqSlashList" data-webild-section-id="FaqSlashList-1" data-section="faq-slash-list">
         <FaqSlashList
-          label="/FAQ"
-          title="Common Questions"
-          description="Everything you need to know about our daily organic milk delivery and farm freshness."
-          sticker="pure & fresh"
+          label="/ Store FAQ"
+          title="Questions Answered for Our Valued Customers"
+          description="Everything you need to know about our products, rates, location in Jagna Gujranwala, and home delivery."
+          imageSrc="photo://pakistani grocery shop shelves organized"
+          imageAlt="Clean organized shelves at Sohail General Store"
+          sticker="Jagna Gujranwala"
           items={[
             {
-              title: "Where is Goraya Dairy Farm located?",
-              description: "Our farm is situated in the clean countryside nearby, where our cattle graze on natural green pastures daily."
+              title: "Where is Sohail General Store located?",
+              description: "We are located at Abbas Colony Main Bazar, Jagna, Gujranwala, Punjab, Pakistan. Conveniently accessible for all nearby residents."
             },
             {
-              title: "Do you offer early morning daily delivery?",
-              description: "Yes, we deliver farm-fresh milk directly to your doorstep every morning within 24 hours of milking."
+              title: "What types of rice do you offer?",
+              description: "We stock 6 distinct types: Super Kernel Basmati, 1121 Steam Basmati, Kainat 1121, Super Sella (Biryani Rice), Broken Basmati (Tota for Khichdi/Kheer), and Healthy Brown Rice."
             },
             {
-              title: "Are your dairy products 100% organic?",
-              description: "All our milk and dairy items are completely pure, organic, and unadulterated with no added chemicals."
+              title: "Do you have all major pulses (Daalls), Ghee, and Masalas?",
+              description: "Yes! We stock fresh, clean Daal Chana, Daal Moong, Daal Masoor, Daal Mash, Black Chana, Rajma, Sufi Ghee, Dalda Oil, Habib Ghee, plus Shan & National dry masalas."
             },
             {
-              title: "How do I start a milk subscription?",
-              description: "Simply call us at +91 98765 43210 to arrange your daily morning delivery schedule with our team."
+              title: "Are snacks, Lays, biscuits, and daily cosmetics available?",
+              description: "Absolutely. We carry fresh stocks of Lays chips, Sooper, Prince, Rio biscuits, Nimko, as well as daily cosmetics like Lux, Sufi soaps, Sunsilk shampoos, lotions, and toothpastes."
+            },
+            {
+              title: "Do you offer home delivery in Abbas Colony and Jagna?",
+              description: "Yes! Simply call us at  or send your grocery list on WhatsApp to get fast delivery at your doorstep."
             }
           ]}
         />
@@ -246,25 +259,27 @@ export default function HomePage() {
 
       <div id="contact-reserve-form" data-webild-section="ContactReserveForm" data-webild-section-id="ContactReserveForm-1" data-section="contact-reserve-form">
         <ContactReserveForm
-          label="Get Started"
-          title="Order Fresh Dairy Delivery"
-          description="Contact Goraya Dairy Farm today for daily doorstep delivery of pure, organic milk and fresh dairy products."
-          submitText="Submit Request"
-          successText="Thank you, we will call you shortly."
-          sendingText="Sending..."
-          errorText="Could not send, please try again."
+          label="Order Groceries"
+          title="Place Your Home Delivery Order"
+          description="Contact Sohail General Store today for quick delivery of rice, daalls, ghee, masalas, snacks, and cosmetics in Abbas Colony Main Bazar Jagna, Gujranwala."
+          submitText="Submit Grocery Order"
+          successText="Thank you! We received your order and will call to confirm."
+          sendingText="Submitting..."
+          errorText="Could not send. Please call  directly."
           details={[
-            "Call: 03474215130",
-            "Daily Delivery: 5 AM - 11 AM"
+            "Address: Abbas Colony Main Bazar Jagna, Gujranwala",
+            "Call / WhatsApp: ",
+            "Timings: 7:00 AM - 11:00 PM (Daily)"
           ]}
-          imageAlt="Fresh glass milk bottles in wooden crate"
-          stickerText="100% Pure Milk"
+          imageSrc="photo://pakistani grocery store counter with spices and rice"
+          imageAlt="Sohail General Store front in Abbas Colony Jagna Gujranwala"
+          stickerText="Free Delivery"
           labels={{
             name: "Full Name",
-            email: "Phone Number",
+            email: "Phone / WhatsApp Number",
             date: "Delivery Date",
-            guests: "Quantity (Liters)",
-            note: "Delivery Instructions"
+            guests: "Total Order Weight / Items",
+            note: "Grocery Items List / Address in Abbas Colony"
           }}
         />
       </div>

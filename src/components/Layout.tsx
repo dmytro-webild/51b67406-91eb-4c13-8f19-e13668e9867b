@@ -7,18 +7,22 @@ export default function Layout() {
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="pill" data-card="default" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarSlashLinks
-          brand="Goraya Dairy Farm"
+          brand="Sohail General Store"
           navItems={[
             {
-              name: "About Us",
+              name: "About Store",
               href: "#about"
             },
             {
-              name: "Our Products",
+              name: "Grocery Items",
               href: "#product"
             },
             {
-              name: "Reviews",
+              name: "6 Rice Varieties",
+              href: "#gallery-corner-masks"
+            },
+            {
+              name: "Store Reviews",
               href: "#testimonial"
             },
             {
@@ -26,13 +30,13 @@ export default function Layout() {
               href: "#faq-slash-list"
             },
             {
-              name: "Contact",
+              name: "Order / Contact",
               href: "#contact-reserve-form"
             }
           ]}
           primaryButton={{
-            text: "Call Now",
-            href: "tel:+919876543210"
+            text: "Call Store: ",
+            href: ""
           }}
           introDelay={3}
         />
@@ -42,97 +46,86 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" id="footer" data-section="footer">
         <FooterWordmarkMarquee
-          wordmark="Goraya Dairy Farm"
-          stickerText="100% Pure Milk"
-          newsletterTitle="Get Fresh Dairy Updates"
-          emailLabel="Email*"
-          emailPlaceholder="you@email.com"
-          submitText="Subscribe"
-          imageSrc="https://img.b2bpic.net/free-photo/bottles-milk-arrangement-still-life_23-2150642901.jpg?_wi=2"
-          imageAlt="Fresh milk bottles delivered daily from Goraya Dairy Farm"
-          caption="/Pure farm fresh dairy delivered to your doorstep"
+          wordmark="Sohail General Store"
+          stickerText="Main Bazar Jagna"
+          newsletterTitle="Get Daily Rate Updates & Offers"
+          emailLabel="Mobile / WhatsApp Number*"
+          emailPlaceholder=""
+          submitText="Get Rate Updates"
+          imageSrc="photo://pakistani grocery store counter with spices and rice"
+          imageAlt="Sohail General Store storefront with fresh groceries in Abbas Colony Jagna Gujranwala"
+          caption="/Abbas Colony Main Bazar Jagna, Gujranwala, Punjab, Pakistan"
           columns={[
+            {
+              title: "Address",
+              items: [
+                {
+                  label: "Abbas Colony Main Bazar Jagna"
+                },
+                {
+                  label: "Gujranwala, Punjab, Pakistan"
+                }
+              ]
+            },
             {
               title: "Contact",
               items: [
                 {
-                  label: "03474215130",
-                  href: "tel:+919876543210"
+                  label: "",
+                  href: ""
                 },
                 {
-                  label: "WhatsApp Us",
-                  href: "https://wa.me/919876543210"
+                  label: "WhatsApp Order",
+                  href: "https://wa.me/923006451234"
                 }
               ]
             },
             {
-              title: "Hours",
+              title: "Timings",
               items: [
                 {
-                  label: "5:00 AM - 9:00 AM Morning"
+                  label: "7:00 AM - 11:00 PM Daily"
                 },
                 {
-                  label: "5:00 PM - 8:00 PM Evening"
+                  label: "Open 7 Days a Week"
                 }
               ]
             },
             {
-              title: "Explore",
+              title: "Categories",
               items: [
                 {
-                  label: "About Us",
-                  href: "#about"
+                  label: "Rice (4-6 Types)",
+                  href: "#gallery-corner-masks"
                 },
                 {
-                  label: "Our Products",
+                  label: "Daalls & Pulses",
                   href: "#product"
                 },
                 {
-                  label: "Customer Reviews",
-                  href: "#testimonial"
+                  label: "Ghee & Oils",
+                  href: "#product"
                 },
                 {
-                  label: "Order Delivery",
-                  href: "#contact-reserve-form"
-                }
-              ]
-            },
-            {
-              title: "Help",
-              items: [
-                {
-                  label: "FAQs",
-                  href: "#faq-slash-list"
+                  label: "Dry Masalas & Spices",
+                  href: "#product"
                 },
                 {
-                  label: "Quality Guarantee",
-                  href: "#about"
-                }
-              ]
-            },
-            {
-              title: "Socials",
-              items: [
-                {
-                  label: "Facebook",
-                  href: "#"
+                  label: "Lays & Biscuits",
+                  href: "#product"
                 },
                 {
-                  label: "Instagram",
-                  href: "#"
-                },
-                {
-                  label: "WhatsApp Direct",
-                  href: "https://wa.me/919876543210"
+                  label: "Everyday Cosmetics",
+                  href: "#product"
                 }
               ]
             }
           ]}
-          copyright="© 2026 Goraya Dairy Farm. All rights reserved."
-          credit="Pure Milk, Fresh Future."
-          successText="Thank you for joining our fresh daily list!"
-          sendingText="Subscribing..."
-          errorText="Could not subscribe. Please call +91 98765 43210 directly."
+          copyright="© 2026 Sohail General Store. All rights reserved."
+          credit="Abbas Colony Main Bazar Jagna, Gujranwala."
+          successText="Thank you! We will update you with current grocery prices."
+          sendingText="Submitting..."
+          errorText="Could not register. Please call  directly."
           ariaLabel="Footer navigation and contact details"
         />
       </footer>
